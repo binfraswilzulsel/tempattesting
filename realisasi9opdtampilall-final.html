@@ -294,13 +294,19 @@
 
       // Scroll ke kartu yang sesuai
       if (selectedOpdId) {
-        setTimeout(() => {
-          const targetId = selectedOpdId.toLowerCase();
-          const targetEl = Array.from(document.querySelectorAll('.opd-title'))
-            .find(el => el.textContent.toLowerCase().replace(/\s+/g,'').includes(targetId.replace(/\s+/g,'')));
-          if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }, 1200);
-      }
+  setTimeout(() => {
+    const targetId = selectedOpdId.toLowerCase();
+    const targetCard = Array.from(document.querySelectorAll('.opd-card'))
+      .find(el => el.querySelector('.opd-title')?.textContent.toLowerCase()
+      .replace(/\s+/g,'').includes(targetId.replace(/\s+/g,'')));
+
+    if (targetCard) {
+      // Scroll lembut ke posisi awal kartu, bukan tengah
+      const offsetTop = targetCard.getBoundingClientRect().top + window.scrollY - 20;
+      window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+    }
+  }, 1200);
+}
     }
 
     initDashboard();
