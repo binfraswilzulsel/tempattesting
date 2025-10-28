@@ -293,20 +293,26 @@
       renderAllOPD(allDataOPD);
 
       // Scroll ke kartu yang sesuai
-      if (selectedOpdId) {
+    if (selectedOpdId) {
   setTimeout(() => {
-    const targetId = selectedOpdId.toLowerCase();
-    const targetCard = Array.from(document.querySelectorAll('.opd-card'))
-      .find(el => el.querySelector('.opd-title')?.textContent.toLowerCase()
-      .replace(/\s+/g,'').includes(targetId.replace(/\s+/g,'')));
+    const normalize = str => str.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const targetId = normalize(selectedOpdId);
+
+    const targetCard = Array.from(document.querySelectorAll('.opd-card')).find(el => {
+      const titleText = el.querySelector('.opd-title')?.textContent || '';
+      return normalize(titleText).includes(targetId);
+    });
 
     if (targetCard) {
-      // Scroll lembut ke posisi awal kartu, bukan tengah
-      const offsetTop = targetCard.getBoundingClientRect().top + window.scrollY - 20;
-      window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+      // Pastikan seluruh kartu sudah stabil di-render (grafik dll)
+      setTimeout(() => {
+        const offsetTop = targetCard.getBoundingClientRect().top + window.scrollY - 25;
+        window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+      }, 400);
     }
-  }, 1200);
+  }, 1400);
 }
+
     }
 
     initDashboard();
